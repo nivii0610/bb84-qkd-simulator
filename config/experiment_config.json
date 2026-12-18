@@ -1,0 +1,75 @@
+{
+  "project_name": "Hardware-Assisted BB84 Quantum Key Distribution Simulator",
+  "simulation_defaults": {
+    "n_bits": 1000,
+    "eve_enabled": false,
+    "intercept_fraction": 1.0,
+    "noise_level": 0.0,
+    "sample_fraction": 0.2,
+    "qber_threshold": 11.0,
+    "review_margin": 0.0,
+    "seed": 42
+  },
+  "serial": {
+    "baud_rate": 115200,
+    "timeout_seconds": 5.0,
+    "write_timeout_seconds": 2.0,
+    "default_port": "COM3"
+  },
+  "experiments": {
+    "n_bits": 1000,
+    "sample_fraction": 0.2,
+    "qber_threshold": 11.0,
+    "seeds": [101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 119, 120],
+    "suite": {
+      "E1": {
+        "description": "Ideal channel: Eve off, 0% noise",
+        "eve_enabled": false,
+        "intercept_fraction": 0.0,
+        "noise_levels": [0.0]
+      },
+      "E2": {
+        "description": "Partial intercept-resend: Eve on, 25% intercept, 0% noise",
+        "eve_enabled": true,
+        "intercept_fraction": 0.25,
+        "noise_levels": [0.0]
+      },
+      "E3": {
+        "description": "Half intercept-resend: Eve on, 50% intercept, 0% noise",
+        "eve_enabled": true,
+        "intercept_fraction": 0.5,
+        "noise_levels": [0.0]
+      },
+      "E4": {
+        "description": "Full intercept-resend: Eve on, 100% intercept, 0% noise",
+        "eve_enabled": true,
+        "intercept_fraction": 1.0,
+        "noise_levels": [0.0]
+      },
+      "E5": {
+        "description": "Noisy channel without Eve: low, medium, high noise",
+        "eve_enabled": false,
+        "intercept_fraction": 0.0,
+        "noise_levels": [0.02, 0.06, 0.12]
+      },
+      "E6": {
+        "description": "Combined attack and noise: variable Eve intercept + low, medium, high noise",
+        "eve_enabled": true,
+        "intercept_fractions": [0.25, 0.5, 1.0],
+        "noise_levels": [0.02, 0.06, 0.12]
+      }
+    }
+  },
+  "ml": {
+    "classes": ["ideal", "noisy_channel", "intercept_resend"],
+    "features": ["qber_percent", "sifted_ratio", "sample_size", "errors", "n_bits"],
+    "test_size": 0.3,
+    "n_estimators": 200,
+    "random_state": 42,
+    "baseline_qber_threshold": 11.0
+  },
+  "paths": {
+    "experiments_dir": "data/experiments",
+    "reports_dir": "reports"
+  }
+}
